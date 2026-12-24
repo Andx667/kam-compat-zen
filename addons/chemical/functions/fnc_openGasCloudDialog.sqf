@@ -38,7 +38,7 @@ private _content = [
     ]]
 ];
 
-// The per-zone particle toggle came with KAM 3.2.1, together with its label. Older KAM
+// The per-zone particle toggle came with KAM 3.3.0, together with its label. Older KAM
 // versions ignore the extra addGasSource argument, so only offer the checkbox where it works.
 private _hasParticleToggle = isLocalized KATLSTRING(chemical,UI_particles);
 
