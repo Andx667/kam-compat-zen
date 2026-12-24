@@ -14,7 +14,7 @@
  * 3: Hemopneumothorax <BOOL>
  * 4: Tension pneumothorax <BOOL>
  * 5: PaO2 <NUMBER>
- * 6: Lung injury severity (0-1), KAM 3.2.1+ only <NUMBER> (default: 0)
+ * 6: Lung injury severity (0-1), KAM 3.3.0+ only <NUMBER> (default: 0)
  * 7: Lung injury keeps worsening until treated <BOOL> (default: false)
  *
  * Return Value:
@@ -66,7 +66,7 @@ if (_deteriorate && {_severity > 0} && {!_advanced}) then {
 // Hemopneumothorax causes internal bleeding
 [_unit] call KATFUNC(circulation,updateInternalBleeding);
 
-// Lung injury goes through KAM's public setLungInjury (KAM 3.2.1+), which only ever raises the
+// Lung injury goes through KAM's public setLungInjury (KAM 3.3.0+), which only ever raises the
 // injury: lowering the slider does nothing, only dexamethasone or a full heal clears it. Only
 // call it when something would change, so confirming the dialog for other edits leaves it be.
 // The progressive variant uses chlorine's progression rate (0.00025/s, scaled by KAM's

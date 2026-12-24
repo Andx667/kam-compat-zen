@@ -23,7 +23,7 @@ params ["_unit"];
 private _defaultBloodGas = [40, 90, 0.96, 24, 7.4, 37];
 private _paO2 = round ((_unit getVariable [QKATGVAR(circulation,bloodGas), _defaultBloodGas]) select 1);
 
-// Lung injury came with KAM 3.2.1, so its rows are only offered when KAM has the function.
+// Lung injury came with KAM 3.3.0, so its rows are only offered when KAM has the function.
 // KAM ramps the injury towards a target, so the slider shows whichever of the two is higher.
 private _lungInjuryRows = [];
 if (!isNil QKATFUNC(breathing,setLungInjury)) then {

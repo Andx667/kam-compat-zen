@@ -14,7 +14,7 @@
  * 1: Radius <NUMBER>
  * 2: Gas level, KAM's gas type index <NUMBER>
  * 3: Sealable <BOOL>
- * 4: Show gas particles, ignored by KAM before 3.2.1 <BOOL> (default: true)
+ * 4: Show gas particles, ignored by KAM before 3.3.0 <BOOL> (default: true)
  *
  * Return Value:
  * None
