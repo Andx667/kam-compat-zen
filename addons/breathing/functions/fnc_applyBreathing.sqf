@@ -27,7 +27,7 @@
  */
 params ["_unit", "_severity", "_deteriorate", "_hemopneumothorax", "_tensionPneumothorax", "_paO2", ["_lungInjury", 0], ["_lungInjuryProgressive", false]];
 
-private _advanced = _hemopneumothorax || {_tensionPneumothorax};
+private _advanced = _hemopneumothorax || _tensionPneumothorax;
 
 // Advanced pneumothorax always presents as severity 4, the way KAM's own
 // inflictAdvancedPneumothorax sets it. This also keeps severity 0 from ever clearing the
@@ -59,7 +59,7 @@ if (round (_bloodGas select 1) != _paO2) then {
 };
 
 // Deterioration only applies to a plain pneumothorax that hasn't advanced yet
-if (_deteriorate && {_severity > 0} && {!_advanced}) then {
+if (_deteriorate && _severity > 0 && {!_advanced}) then {
     [_unit, 0] call KATFUNC(breathing,handlePneumothoraxDeterioration);
 };
 
@@ -75,7 +75,7 @@ if (_lungInjury > 0 && {!isNil QKATFUNC(breathing,setLungInjury)}) then {
     // Same value the dialog slider starts at, so an untouched slider never counts as a raise
     private _current = (_unit getVariable [QKATGVAR(breathing,lungInjury), 0]) max (_unit getVariable [QKATGVAR(breathing,lungInjuryTarget), 0]);
 
-    if (_lungInjury > _current || {_lungInjuryProgressive}) then {
+    if (_lungInjury > _current || _lungInjuryProgressive) then {
         if (_lungInjuryProgressive) then {
             [_unit, _lungInjury, "chlorine", 0.00025] call KATFUNC(breathing,setLungInjury);
         } else {
